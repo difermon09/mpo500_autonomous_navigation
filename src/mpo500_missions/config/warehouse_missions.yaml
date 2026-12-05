@@ -1,0 +1,11 @@
+frame_id: "map"
+map_name: "warehouse_map"
+
+missions:
+  mission_1:
+    description: "Example mission for warehouse navigation"
+    waypoints:
+      - [11.0, -12.5]
+      - [-12.5, -15.0]
+      - [13.5, 9.5]
+      - [-12.5, 9.0]

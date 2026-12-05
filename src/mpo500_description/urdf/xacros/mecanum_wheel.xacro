@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" xmlns:gz="http://gazebosim.org/schema">
+  <xacro:macro name="mecanum_wheel_macro" params="prefix parent fdir pos rot_mesh">
+  
+    <link name="${prefix}_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="${rot_mesh}"/>
+        <geometry>
+          <mesh filename="package://mpo500_description/urdf/meshes/mpo_500_mecanum_wheel.dae" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </visual>
+
+      <collision>
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+        <geometry>
+          <cylinder radius="0.127" length="0.095"/>
+        </geometry>
+      </collision>
+
+      <inertial>
+        <mass value="2.2"/>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <inertia ixx="0.01" ixy="0.0" ixz="0.0" iyy="0.01" iyz="0.0" izz="0.01"/>
+      </inertial>
+    </link>
+
+    <joint name="${prefix}_joint" type="continuous">
+      <origin xyz="${pos}" rpy="0 0 0"/>
+      <parent link="${parent}"/>
+      <child link="${prefix}_link"/>
+      <axis xyz="0 1 0"/>
+    </joint>
+
+    <gazebo reference='${prefix}_link'>
+      <collision>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>0.0</mu2>
+              <fdir1 gz:expressed_in="base_footprint">${fdir}</fdir1>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </gazebo>
+  </xacro:macro>
+</robot>

@@ -1,0 +1,11 @@
+frame_id: "map"
+map_name: "maze_map"
+
+missions:
+  mission_1:
+    description: "Example mission for maze navigation"
+    waypoints:
+      - [7.5, 0.0]
+      - [7.5, -4.0]
+      - [3.5, -4.0]
+      - [3.0, 8.0]

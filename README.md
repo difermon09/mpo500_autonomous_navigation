@@ -12,7 +12,7 @@
 
 <br>
 
-<img src="docs/media/demo.gif" alt="MPO-500 Autonomous Navigation in Gazebo and RViz2" width="850"/>
+<img src="media/autonomous_navigation.png" alt="MPO-500 Autonomous Navigation in Gazebo and RViz2" width="850"/>
 <br>
 <em>MPO-500 executing an autonomous multi-waypoint mission in Gazebo Sim and RViz2.</em>
 
